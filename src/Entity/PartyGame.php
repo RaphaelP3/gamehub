@@ -28,7 +28,6 @@ class PartyGame
     #[ORM\Column]
     private ?int $capacity = null;
 
-    // Une soirée utilise UN jeu (la clé étrangère board_game_id est dans party_game)
     #[ORM\ManyToOne(inversedBy: 'partyGames')]
     #[ORM\JoinColumn(nullable: false)]
     private ?BoardGame $boardGame = null;
@@ -130,7 +129,6 @@ class PartyGame
     public function removeReservation(Reservation $reservation): static
     {
         if ($this->reservations->removeElement($reservation)) {
-            // set the owning side to null (unless already changed)
             if ($reservation->getPartyGame() === $this) {
                 $reservation->setPartyGame(null);
             }

@@ -17,9 +17,6 @@ class ReservationService
     ) {
     }
 
-    /**
-     * Renvoie null si la réservation a réussi, sinon le message d'erreur.
-     */
     public function reserver(PartyGame $party, User $user): ?string
     {
         if ($party->getPartyDate() <= new \DateTime()) {

@@ -17,17 +17,13 @@ class RegistrationService
     ) {
     }
 
-    /**
-     * Crée le compte. Renvoie false si l'email est déjà utilisé.
-     */
+
     public function registerUser(string $lastName, string $firstName, string $email, string $password): bool
     {
-        // Vérifier si l'email existe déjà dans la base de données
         if ($this->userRepository->findOneBy(['email' => $email])) {
             return false;
         }
 
-        // Créer le nouvel utilisateur
         $user = new User();
         $user->setLastName($lastName);
         $user->setFirstName($firstName);
@@ -36,12 +32,10 @@ class RegistrationService
         $user->setCreatedAt(new \DateTimeImmutable());
         $user->setRoles(['ROLE_USER']);
 
-        // Enregistrer dans la base de données
         try {
             $this->em->persist($user);
             $this->em->flush();
         } catch (UniqueConstraintViolationException) {
-            // l'email a été enregistré entre-temps par une autre requête
             return false;
         }
 

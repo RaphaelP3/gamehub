@@ -67,7 +67,6 @@ class Category
     public function removeBoardGame(BoardGame $boardGame): static
     {
         if ($this->boardGames->removeElement($boardGame)) {
-            // set the owning side to null (unless already changed)
             if ($boardGame->getCategory() === $this) {
                 $boardGame->setCategory(null);
             }

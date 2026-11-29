@@ -14,7 +14,6 @@ final class RegistrationController extends AbstractController
     public function register(Request $request, RegistrationService $registrationService): Response
     {
         if ($request->isMethod('POST')) {
-            //Vérifier le token csrf
             if (!$this->isCsrfTokenValid('register', (string) $request->request->get('_csrf_token'))) {
                 throw $this->createAccessDeniedException('Token CSRF invalide');
             }
@@ -24,13 +23,11 @@ final class RegistrationController extends AbstractController
             $email = trim((string) $request->request->get('email'));
             $password = (string) $request->request->get('password'); // pas de trim sur le mot de passe
 
-            //Vérifier les champs
             if ($email === '' || $password === '' || $lastName === '' || $firstName === '') {
                 $this->addFlash('error', 'Tous les champs sont obligatoires.');
                 return $this->redirectToRoute('app_registration');
             }
 
-            //Créer le compte via le service
             if (!$registrationService->registerUser($lastName, $firstName, $email, $password)) {
                 $this->addFlash('error', 'Cette adresse email est déjà utilisée.');
                 return $this->redirectToRoute('app_registration');

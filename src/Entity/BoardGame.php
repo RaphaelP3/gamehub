@@ -38,7 +38,6 @@ class BoardGame
     #[ORM\Column(type: Types::SMALLINT)]
     private ?int $minAge = null;
 
-    // Un jeu appartient à UNE catégorie (la clé étrangère category_id est dans board_game)
     #[ORM\ManyToOne(inversedBy: 'boardGames')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
@@ -52,7 +51,6 @@ class BoardGame
     public function __construct()
     {
         $this->partyGames = new ArrayCollection();
-        // Date d'ajout renseignée automatiquement (plus besoin de la saisir dans le formulaire)
         $this->addAt = new \DateTimeImmutable();
     }
 
@@ -178,7 +176,6 @@ class BoardGame
     public function removePartyGame(PartyGame $partyGame): static
     {
         if ($this->partyGames->removeElement($partyGame)) {
-            // set the owning side to null (unless already changed)
             if ($partyGame->getBoardGame() === $this) {
                 $partyGame->setBoardGame(null);
             }

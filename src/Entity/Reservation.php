@@ -6,7 +6,6 @@ use App\Repository\ReservationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
-// Un utilisateur ne peut pas réserver deux fois la même soirée
 #[ORM\UniqueConstraint(name: 'uniq_reservation_user_party', columns: ['user_id', 'party_game_id'])]
 class Reservation
 {
@@ -28,7 +27,6 @@ class Reservation
 
     public function __construct()
     {
-        // Date de réservation renseignée automatiquement
         $this->reservationDate = new \DateTime();
     }
 
