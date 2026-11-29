@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% block title %}Gérer les jeux{% endblock %}
+
+{% block body %}
+<h1>Gérer les jeux</h1>
+
+<p><a href="{{ path('game_add') }}">Ajouter un jeu</a> · <a href="{{ path('app_game') }}">Retour aux jeux</a></p>
+
+{% if games is empty %}
+    <p>Aucun jeu pour le moment.</p>
+{% else %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Joueurs</th>
+                <th>Soirées</th>
+                <th colspan="3">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for game in games %}
+                <tr>
+                    <td>{{ game.gameName }}</td>
+                    <td>{{ game.category ? game.category.categoryName : '-' }}</td>
+                    <td>{{ game.minPlayers }} à {{ game.maxPlayers }}</td>
+                    <td>{{ game.partyGames|length }}</td>
+                    <td><a href="{{ path('game_description', {'id': game.id}) }}">Description</a></td>
+                    <td><a href="{{ path('game_modify', {'id': game.id}) }}">Modifier</a></td>
+                    <td>
+                        <form action="{{ path('game_delete', {'id': game.id}) }}" method="POST"
+                              onsubmit="return confirm('Supprimer ce jeu ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ game.id) }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

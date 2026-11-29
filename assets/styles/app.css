@@ -1,3 +1,145 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    padding: 20px;
+    background-color: rgb(44, 47, 53);
+    color: rgb(230, 232, 235);
+}
+
+h1, h2, h3, p, label {
+    color: rgb(255, 166, 0);
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.6em;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-top: 0.8em;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+ul {
+    margin: 0 0 1em;
+    padding-left: 1.2em;
+}
+
+li {
+    margin-bottom: 0.4em;
+}
+
+a {
+    color: rgb(255, 166, 0);
+    text-decoration: none;
+}
+
+button {
+    display: inline-block;
+    margin: 5px 5px 5px 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgb(255, 166, 0);
+    color: rgb(44, 47, 53);
+    cursor: pointer;
+}
+
+button a {
+    color: inherit;
+}
+
+.flash-success {
+    color: rgb(76, 175, 80);
+}
+
+.flash-error {
+    color: rgb(229, 83, 75);
+}
+
+.home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-game,
+.home-party {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2em;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 250px;
+    margin: 10px 0;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgb(64, 71, 78);
+}
+
+.card h2 {
+    margin: 0;
+}
+
+.card button {
+    width: 100%;
+    margin: 0;
+}
+
+.card-party {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2em;
+    max-width: 900px;
+    margin: 10px 0 20px;
+    padding: 25px;
+    border-radius: 10px;
+    background-color: rgb(64, 71, 78);
+}
+
+.card-party ul {
+    padding: 0;
+}
+
+.card-party li {
+    list-style: none;
+}
+
+.card-party a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .card {
+        width: 100%;
+    }
 }

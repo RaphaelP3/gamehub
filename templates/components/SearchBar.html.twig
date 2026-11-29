@@ -1,0 +1,26 @@
+<div{{ attributes }} class="home">
+
+    <h1>Liste des jeux</h1>
+    <input type="text" data-model="gameName" placeholder="Rechercher un jeu...">
+    
+    
+    <div class="home-game">
+        {% for game in this.games %}
+            {{ component('GameCard', {game: game}) }}             
+        {% else %}
+            <p>Aucun jeu trouvé.</p>
+        {% endfor %}
+    </div>
+    
+    <h1>Liste des soirées</h1>
+    
+    <input type="text" data-model="partyName" placeholder="Rechercher une soirée...">
+
+    <div class="home-party">
+        {% for party in this.parties %}
+            {{ component('PartyCard', {party: party}) }}
+        {% else %}
+            <p>Aucune soirée trouvée.</p>
+        {% endfor %}
+    </div>
+</div>

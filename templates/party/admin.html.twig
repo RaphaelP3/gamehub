@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block title %}Gérer les soirées{% endblock %}
+
+{% block body %}
+<h1>Gérer les soirées</h1>
+
+<p><a href="{{ path('party_add') }}">Créer une soirée</a></p>  
+<p><a href="{{ path('app_game') }}">Retour aux jeux</a></p>
+
+{% if parties is empty %}
+    <p>Aucune soirée pour le moment.</p>
+{% else %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Date</th>
+                <th>Jeu</th>
+                <th>Réservations</th>
+                <th colspan="3">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for party in parties %}
+                <tr>
+                    <td>{{ party.partyName }}</td>
+                    <td>{{ party.partyDate|date('d/m/Y à H:i') }}</td>
+                    <td>{{ party.boardGame ? party.boardGame.gameName : '-' }}</td>
+                    <td>{{ party.reservations|length }} / {{ party.capacity }}</td>
+                    <td><a href="{{ path('party_description', {'id': party.id}) }}">Description</a></td>
+                    <td><a href="{{ path('party_modify', {'id': party.id}) }}">Modifier</a></td>
+                    <td>
+                        <form action="{{ path('party_delete', {'id': party.id}) }}" method="POST"
+                              onsubmit="return confirm('Supprimer cette soirée ? Les réservations seront aussi supprimées.');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ party.id) }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

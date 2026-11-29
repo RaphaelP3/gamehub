@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+<h1>Mes réservations</h1>
+
+<p><a href="{{ path('app_game') }}">Retour aux jeux et aux soirées</a></p>
+
+{% if reservations is empty %}
+    <p>Vous n'avez aucune réservation.</p>
+{% else %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Soirée</th>
+                <th>Jeu</th>
+                <th>Date de la soirée</th>
+                <th>Réservée le</th>
+                <th>Annuler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reservation in reservations %}
+                <tr>
+                    <td>{{ reservation.partyGame.partyName }}</td>
+                    <td>{{ reservation.partyGame.boardGame.gameName }}</td>
+                    <td>{{ reservation.partyGame.partyDate|date('d/m/Y H:i') }}</td>
+                    <td>{{ reservation.reservationDate|date('d/m/Y') }}</td>
+                    <td>
+                        <form action="{{ path('cancel_reservation', {'id': reservation.id}) }}" method="POST"
+                              onsubmit="return confirm('Annuler cette réservation ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('annuler_' ~ reservation.id) }}">
+                            <button type="submit">Annuler</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+{% endif %}
+<button>
+    <a href="{{ path('app_game') }}">Retour à la page jeux</a>
+</button>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ game.gameName }}{% endblock %}
+
+{% block body %}
+<a href="{{ path('app_game') }}">Retour au catalogue</a>
+
+<h1>{{ game.gameName }}</h1>
+
+<ul>
+    <li>Catégorie : {{ game.category.categoryName }}</li>
+    <li>Joueurs : {{ game.minPlayers }} à {{ game.maxPlayers }}</li>
+    <li>Durée moyenne : {{ game.averageDuration }} minutes</li>
+    <li>Âge minimum : {{ game.minAge }} ans</li>
+    <li>Ajouté le : {{ game.addAt|date('d/m/Y') }}</li>
+</ul>
+
+<p>{{ game.gameDescription|nl2br }}</p>
+
+<button>
+    <a href="{{ path('app_game') }}">Retour à la page jeux</a>
+</button>
+{% endblock %}

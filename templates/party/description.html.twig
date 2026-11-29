@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ party.partyName }}{% endblock %}
+
+{% block body %}
+
+<div class="card-party">
+    <h1>{{ party.partyName }}</h1>
+    
+    {% set available = party.capacity - party.reservations|length %}
+    
+    <ul>
+        <li><p>Date : {{ party.partyDate|date('d/m/Y à H:i') }}</p></li>
+        <li><p>Jeu : <a href="{{ path('game_description', {'id': party.boardGame.id}) }}">{{ party.boardGame.gameName }}</p></a></li>
+        <li><p>Participants maximum : {{ party.capacity }}</p></li>
+        <li><p>Places disponibles : {% if available <= 0 %}aucune (complet){% else %}{{ available }}{% endif %}</p></li>
+        <li><p>{{ party.partyDescription|nl2br }}</p></li>
+    </ul> 
+</div>  
+
+<button><a href="{{ path('app_game') }}">Retour à la page d'accueil</a></button>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<p><a href="{{ path('game_admin') }}">Retour à la gestion des jeux</a></p>
+<h1>Modifier un jeu</h1>
+
+{# Formulaire #}
+
+{{ form_start(form) }}
+    {{ form_row(form.gameName) }}
+    {{ form_row(form.gameDescription) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.minPlayers) }}
+    {{ form_row(form.maxPlayers) }}
+    {{ form_row(form.averageDuration) }}
+    {{ form_row(form.minAge) }}
+    <button type="submit">Enregister les modifications</button>
+{{ form_end(form) }}
+
+{% endblock %}

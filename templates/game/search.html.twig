@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_game') }}">Consulter le catalogue</a>
+
+    <form action="{{ path('game_search') }}" method="GET">
+        <input type="text" name="gameName" placeholder="Saisir un nom" value="{{ gameName }}">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {# Afficher les résultats #}
+    {% if gameName %}
+    {% if games is empty %}
+        <p>Aucun jeu trouvé</p>
+    {% else %}
+        {% for game in games %}
+            <h3>Name : {{ game.gameName }}</h3>
+            <p>Date de sortie : {{ game.addAt|date('d/m/Y') }}</p>
+        {% endfor %}
+    {% endif %}
+    {% endif %}
+{% endblock %}

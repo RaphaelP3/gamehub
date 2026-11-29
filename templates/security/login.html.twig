@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    
+        {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        {% if app.user %}
+            <div class="mb-3">
+                Vous êtes connecté sous l'identifiant {{ app.user.userIdentifier }} 
+                <button>
+                    <a href="{{ path('app_game') }}">Retour à la page jeux</a>
+                </button>
+                <button>
+                    <a href="{{ logout_path() }}">Se déconnecter</a>
+                </button>
+            </div>
+           
+        {% else %} 
+        
+        <form method="post">
+        <h1 class="h3 mb-3 font-weight-normal">Se connecter</h1>
+        <label for="username">Email</label>
+        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
+        <label for="password">Password</label>
+        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <button class="btn btn-lg btn-primary" type="submit">
+            Se connecter
+        </button>
+        </form>
+
+        <div>
+            <p>Pas encore inscrit ? </p>
+            <button>
+                <a href="{{ path('app_registration')}}">S'inscrire</a>
+            </button>    
+        </div>
+
+        <div>
+            <button><a href="{{ path('app_game')}}">Retour à la page de jeux</a></button>
+        </div>
+    
+    {% endif %}
+{% endblock %}

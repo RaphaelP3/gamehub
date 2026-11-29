@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block body  %} 
+<h1>Ajouter une catégorie</h1>
+
+{# Formulaire #}
+
+{{ form_start(form) }}
+    {{ form_row(form.categoryName) }}
+    <button type="submit">Enregistrer</button>
+{{ form_end(form) }}
+
+{% endblock %}
