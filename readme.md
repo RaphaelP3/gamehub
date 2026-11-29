@@ -51,8 +51,6 @@ Administrateur :
 - Une action entraine l'affichage d'un message de succès ou d'erreur. 
 - On peut se déconnecter d'une session. 
 
-
-
 ## Installation du projet
 
 Pour lancer le projet, il faut avoir PHP 8.4 ou une version supérieure, avoir Composer et MySQL.
@@ -65,55 +63,41 @@ Pour voir si PHP et Composer sont installés dans le terminal :
 ### Récupérer le projet
 
 Dans un navigateur :
-* https://github.com/NOM_UTILISATEUR/NOM_DU_REPO  (Pour récupérer le repo manuellement avec l'adresse)
+* https://github.com/RaphaelP3/gamehub.git  (Pour récupérer le repo manuellement avec l'adresse)
 
 Sur VS Code, dans un nouveau dossier :
-* git clone https://github.com/NOM_UTILISATEUR/NOM_DU_REPO.git
-* cd NOM\_DU\_REPO
+* git clone https://github.com/RaphaelP3/gamehub.git
+* cd gamehub
 
 ### Installer les dépendances
 
 * composer install
 
-(Permet l'installation de Symfony, Doctrine, Twig, EasyAdmin et Symfony UX)
-
 ### Configurer la connexion
 
-Il faut créer un fichier .env.local à la racine du projet et y mettre la ligne ci-dessous en l'adaptant en fonction du nom d'utilisateur, du mot de passe (si on en a un sur MySQL), du nom de la base de données et de la version de MySQL :
+Il faut créer un fichier .env.local à la racine du projet et y mettre la ligne ci-dessous en l'adaptant en fonction du nom d'utilisateur (root), du mot de passe (si on en a un, à la place de mot_de_passe), du nom de la base de données (à la place de nom_base_donnee):
 
-* DATABASE\_URL="mysql://root:ton\_mot\_de\_passe\_mysql@127.0.0.1:3306/nom\_de\_bdd?serverVersion=8.0.32&charset=utf8mb4"
-
-(Le fichier .env.local n'est pas envoyé sur GitHub, le mot de passe reste donc sur ton ordinateur)
+* DATABASE_URL="mysql://root:mot_de_passe@127.0.0.1:3306/nom_base_donnee?serverVersion=8.0.32&charset=utf8mb4"
 
 ### Créer la base de données
 
-Il faut être à la racine du projet et taper les commandes suivantes dans le terminal :
+Dans le terminal : 
 
 * php bin/console doctrine:database:create
 * php bin/console doctrine:migrations:migrate
-
-(La première crée la base de données, la seconde crée toutes les tables)
 
 ### Créer un compte administrateur
 
 Il faut d'abord créer un compte normal avec la page "S'inscrire", puis lui donner le rôle administrateur avec la commande suivante (en remplaçant l'adresse email) :
 
-* php bin/console dbal:run-sql "UPDATE user SET roles = '[\"ROLE\_ADMIN\"]' WHERE email = 'ton@email.fr'"
+* php bin/console dbal:run-sql "UPDATE user SET roles = '["ROLE_ADMIN"]' WHERE email = 'ton@email.fr'"
 
 Il faut ensuite se déconnecter puis se reconnecter pour que le rôle soit pris en compte.
 
 ### Lancer le site
 
-Il faut être à la racine du projet et ensuite taper une des commandes suivantes dans le terminal :
+Dans le terminal :
 
-* symfony serve  (avec la Symfony CLI)
-* php -S localhost:8000 -t public  (sans la Symfony CLI)
+* symfony server:start
 
-Ensuite il faut ouvrir http://localhost:8000/game dans son navigateur.
-
-Pour utiliser le site :
-
-* Clique sur "Se connecter pour réserver" puis sur "S'inscrire" et crée un compte (nom, prénom, email et mot de passe obligatoires).
-* Connecte-toi avec ton email et ton mot de passe.
-* Réserve une soirée avec le bouton "Réserver".
-* Retrouve tes réservations avec le bouton "Mes réservations".
+Puis, il faut ouvrir http://localhost:8000/game dans le navigateur.
