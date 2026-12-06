@@ -1,23 +1,16 @@
 <div{{ attributes }} class="card">
             {% set available = party.capacity - party.reservations|length %}
-            <h2>{{ party.partyName }}</h2>
-            <button>
-                <a href="{{ path('party_description', {'id': party.id}) }}">Description de la soirée</a>
-            </button>
+                <h2>{{ party.partyName }}</h2>
+                <a href="{{ path('party_description', {'id': party.id}) }}" class="button">Description de la soirée</a>
             {% if not is_granted('ROLE_USER') %}
-                <button>
-                    <a href="{{ path('app_login') }}">Se connecter pour réserver</a>
-                </button>
+                <a href="{{ path('app_login') }}" class="button">Se connecter pour réserver</a>
             {% else %}
                 <form action="{{ path('party_reserve', {id: party.id}) }}" method="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token('reserver_' ~ party.id) }}">
-                    <button type="submit">Réserver</button>
+                    <button type="submit" class="button">Réserver</button>
                 </form>
             {% if is_granted('ROLE_USER') %}
-                <button>
-                    <a href="{{ path('my_reservation') }}">Mes réservations</a>
-                </button>
+                <a href="{{ path('my_reservation') }}" class="button">Mes réservations</a>
             {% endif %}
             {% endif %}
-
 </div>

@@ -19,6 +19,7 @@
         {% endif %}
     </head>
     <body>
+        <div class="nav">
         {% for message in app.flashes('success') %}
             <div class="flash-success">{{ message }}</div>
         {% endfor %}
@@ -26,13 +27,23 @@
         {% for message in app.flashes('error') %}
             <div class="flash-error">{{ message }}</div>
         {% endfor %}
-        {% if is_granted('ROLE_ADMIN') %}
-            
-                <p><a href="{{ path('game_admin') }}">Gérer les jeux</a></p> 
-                <p><a href="{{ path('party_admin') }}">Gérer les soirées</a></p> 
-                <p><a href="{{ path('category_index') }}">Gérer les catégories</a></p>
-            
+        {% if app.user %}
+            <div class="connexion">
+                <span>Bonjour {{ app.user.firstname }} !</span>
+                <button class="button">
+                    <a href="{{ logout_path() }}">Se déconnecter</a>
+                </button>
+            </div>
+        {% endif %}    
+        {% if is_granted('ROLE_ADMIN') %}  
+                <div class="control-admin">
+                    <p><a href="{{ path('game_admin') }}">Gérer les jeux</a></p> 
+                    <p><a href="{{ path('party_admin') }}">Gérer les soirées</a></p> 
+                    <p><a href="{{ path('category_index') }}">Gérer les catégories</a></p>
+                </div>
+               
         {% endif %}
+        </div>
         {% block body %}{% endblock %}
     </body>
 </html>

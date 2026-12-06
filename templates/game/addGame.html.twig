@@ -1,19 +1,22 @@
 {% extends 'base.html.twig' %}
 {% block body %}
-<p><a href="{{ path('game_admin') }}">Retour à la gestion des jeux</a></p>
-<h1>Ajouter un jeu</h1>
-
-{# Formulaire #}
-
-{{ form_start(form) }}
-    {{ form_row(form.gameName) }}
-    {{ form_row(form.gameDescription) }}
-    {{ form_row(form.category) }}
-    {{ form_row(form.minPlayers) }}
-    {{ form_row(form.maxPlayers) }}
-    {{ form_row(form.averageDuration) }}
-    {{ form_row(form.minAge) }}
-    <button type="submit">Enregister</button>
-{{ form_end(form) }}
-
+<div class="block">
+    <div class="card-add">
+        {{ form_start(form) }}
+            {{ form_row(form.gameName) }}
+            {{ form_row(form.gameDescription) }}
+            {{ form_row(form.category) }}
+            <div class="div-form">
+                {{ form_row(form.minPlayers) }}
+                {{ form_row(form.maxPlayers) }}
+            </div>
+            <div class="div-form">
+                {{ form_row(form.averageDuration) }}
+                {{ form_row(form.minAge) }}
+            </div>
+            <button class="button" class="button" type="submit">Ajouter un jeu</button>
+        {{ form_end(form) }}
+    </div>        
+    <p><a class="button" href="{{ path('game_admin') }}">Retour à la gestion des jeux</a></p>
+</div>
 {% endblock %}

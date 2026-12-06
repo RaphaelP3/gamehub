@@ -4,10 +4,10 @@
 
 body {
     margin: 0;
-    padding: 20px;
     background-color: rgb(44, 47, 53);
     color: rgb(230, 232, 235);
 }
+
 
 h1, h2, h3, p, label {
     color: rgb(255, 166, 0);
@@ -44,7 +44,44 @@ a {
     text-decoration: none;
 }
 
-button {
+.nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1em;
+    padding: 1rem;
+    position: sticky; 
+    top: 0; 
+    z-index: 100;
+    opacity: 0.9;
+    background-color: rgb(44, 47, 53);
+}
+
+.nav a{
+    text-decoration: underline;
+}
+
+.connexion{
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    gap: 3em;
+}
+
+.control-admin{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    opacity: 1;
+}
+
+main{
+    padding: 20px;
+}
+
+/* .button {
     display: inline-block;
     margin: 5px 5px 5px 0;
     padding: 8px 16px;
@@ -53,10 +90,27 @@ button {
     background-color: rgb(255, 166, 0);
     color: rgb(44, 47, 53);
     cursor: pointer;
+} */
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;   
+    margin: 0 0 10px 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgb(255, 166, 0);
+    color: rgb(44, 47, 53);
+    font: inherit;            
+    text-decoration: none;    
+    cursor: pointer;
 }
 
-button a {
-    color: inherit;
+.button a{
+    color: rgb(44, 47, 53); 
+    text-decoration: none;
 }
 
 .flash-success {
@@ -84,8 +138,22 @@ button a {
     margin-bottom: 30px;
 }
 
+.block{
+    display: flex;
+    justify-content: center;   
+    align-items: center;       
+    flex-direction: column;
+    width: 100%;
+}
+
+/* .table{
+    display: flex;
+    flex-direction: column;
+} */
+
 .card {
     display: flex;
+    justify-content: center;
     flex-direction: column;
     gap: 10px;
     width: 250px;
@@ -104,8 +172,21 @@ button a {
     margin: 0;
 }
 
-.card-party {
+.inscription-block{
     display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 1em;
+    margin-top: 2em;
+}
+
+.inscription-block p{
+    margin: 0;
+}
+
+.card-general {
+    display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
@@ -117,17 +198,69 @@ button a {
     background-color: rgb(64, 71, 78);
 }
 
-.card-party ul {
+.card-general ul {
     padding: 0;
 }
 
-.card-party li {
+.card-general li {
     list-style: none;
 }
 
-.card-party a {
-    color: inherit;
-    text-decoration: underline;
+.card-add {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 900px;
+    margin: 10px 0 20px;
+    padding: 25px;
+    border-radius: 10px;
+    background-color: rgb(64, 71, 78);
+}
+
+.card-add form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-add label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.card-add textarea {
+    min-width: 400px;
+    min-height: 120px;
+}
+
+.card-modify form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+}
+
+.card-modify form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+}
+
+.card-modify input,
+.card-modify select,
+.card-modify textarea {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.card-modify .button {
+    align-self: flex-start;
+}
+
+.div-form{
+    display: flex;
+    gap: 2rem;
 }
 
 @media (max-width: 600px) {

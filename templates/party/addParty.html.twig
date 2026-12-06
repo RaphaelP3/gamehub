@@ -1,13 +1,16 @@
 {% extends 'base.html.twig' %}
 {% block body %}
-<h1>Créer une soirée</h1>
-
-{{ form_start(form) }}
-    {{ form_row(form.partyName) }}
-    {{ form_row(form.partyDescription) }}
-    {{ form_row(form.boardGame) }}
-    {{ form_row(form.partyDate) }}
-    {{ form_row(form.capacity) }}
-    <button type="submit">Enregistrer</button>
-{{ form_end(form) }}
+<div class="block">
+    <div class="card-add">
+        {{ form_start(form) }}
+            {{ form_row(form.partyName) }}
+            {{ form_row(form.partyDescription) }}
+            {{ form_row(form.boardGame) }}
+            {{ form_row(form.partyDate) }}
+            {{ form_row(form.capacity) }}
+            <button class="button" type="submit">Ajouter une soirée</button>
+        {{ form_end(form) }}
+    </div>
+    <p><a class="button" href="{{ path('party_admin') }}">Retour à la gestion des soirées</a></p>
+</div>        
 {% endblock %}

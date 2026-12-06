@@ -1,13 +1,19 @@
 {% extends 'base.html.twig' %}
+{% block title %}Modifier {{party.partyName}}{% endblock %}
 {% block body %}
-<h1>Modifier la soirée</h1>
-
-{{ form_start(form) }}
-    {{ form_row(form.partyName) }}
-    {{ form_row(form.partyDescription) }}
-    {{ form_row(form.boardGame) }}
-    {{ form_row(form.partyDate) }}
-    {{ form_row(form.capacity) }}
-    <button type="submit">Enregistrer les modifications</button>
-{{ form_end(form) }}
+<div class="block">
+    <div class="card-general">
+        <div class="card-modify">
+            <h1>Modifier la soirée</h1>
+            {{ form_start(form) }}
+                {{ form_row(form.partyName) }}
+                {{ form_row(form.partyDescription) }}
+                {{ form_row(form.boardGame) }}
+                {{ form_row(form.partyDate) }}
+                {{ form_row(form.capacity) }}
+                <button class="button" type="submit">Enregistrer les modifications</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,10 +1,15 @@
 {% extends 'base.html.twig' %}
+{% block title %}Modifier {{category.categoryName}}{% endblock %}
 {% block body %}
-<h1>Modifier la catégorie</h1>
-
-{{ form_start(form) }}
-    {{ form_row(form.categoryName) }}
-    <button type="submit">Enregistrer les modifications</button>
-{{ form_end(form) }}
-
+<div class="block">
+    <div class="card-general">
+        <div class="card-modify">
+            <h1>Modifier la catégorie</h1>
+            {{ form_start(form) }}
+                {{ form_row(form.categoryName) }}
+                <button class="button" type="submit">Enregistrer les modifications</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,14 +1,12 @@
 {% extends 'base.html.twig' %}
 {% block title %}Tous les jeux{% endblock %}
 
-{% block body %}
-    {% if app.user %}
-        <div class="mb-3">
-            <p>Vous êtes connecté</p>
-            <button>
-                <a href="{{ logout_path() }}">Se déconnecter</a>
-            </button>
+{% block body %}   
+    {% if not app.user %}
+        <div class="connexion">
+            <a href="{{ path('app_login') }}" class="btn">Se connecter</a>
+            <a href="{{ path('app_registration') }}" class="btn">S'inscrire</a>
         </div>
-    {% endif %}        
+    {% endif %}
         {{ component('SearchBar') }}
 {% endblock %}

@@ -1,7 +1,7 @@
 <div{{ attributes }} class="card" >
     <h2>{{ game.gameName }}</h2>
-    <button>
-        <a href="{{ path('game_description', {'id': game.id}) }}">Description du jeu</a>
-    </button>
+   
+        <a href="{{ path('game_description', {'id': game.id}) }}" class="button">Description du jeu</a>
+   
 </div>
 

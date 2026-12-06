@@ -1,38 +1,42 @@
 {% extends 'base.html.twig' %}
-{% block title %}Catégories{% endblock %}
+{% block title %}Gérer les catégories{% endblock %}
 
 {% block body %}
-<h1>Les catégories</h1>
-
-<p><a href="{{ path('category_add') }}">Ajouter une catégorie</a> · <a href="{{ path('app_game') }}">Retour aux jeux</a></p>
-
-{% if categories is empty %}
-    <p>Aucune catégorie pour le moment.</p>
-{% else %}
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Nombre de jeux</th>
-                <th colspan="2">Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for category in categories %}
-                <tr>
-                    <td>{{ category.categoryName }}</td>
-                    <td>{{ category.boardGames|length }}</td>
-                    <td><a href="{{ path('category_modify', {'id': category.id}) }}">Modifier</a></td>
-                    <td>
-                        <form action="{{ path('category_delete', {'id': category.id}) }}" method="POST"
-                              onsubmit="return confirm('Supprimer cette catégorie ?');">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
-                            <button type="submit">Supprimer</button>
-                        </form>
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="block">
+    <div class="card-general">
+        <h1>Gérer les catégories</h1>
+        
+        <p><a href="{{ path('category_add') }}">Ajouter une catégorie</a> · <a href="{{ path('app_game') }}">Retour à l'accueil</a></p>
+        
+        {% if categories is empty %}
+            <p>Aucune catégorie pour le moment.</p>
+        {% else %}
+            <table border="1" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Nombre de jeux</th>
+                        <th colspan="2">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>{{ category.categoryName }}</td>
+                            <td>{{ category.boardGames|length }}</td>
+                            <td><a class="button" href="{{ path('category_modify', {'id': category.id}) }}">Modifier</a></td>
+                            <td>
+                                <form action="{{ path('category_delete', {'id': category.id}) }}" method="POST"
+                                      onsubmit="return confirm('Supprimer cette catégorie ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
+                                    <button class="button" type="submit">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    </div>
+</div>
 {% endif %}
 {% endblock %}

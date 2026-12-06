@@ -1,22 +1,20 @@
 {% extends 'base.html.twig' %}
-{% block title %}{{ game.gameName }}{% endblock %}
+{% block title %}Description {{ game.gameName }}{% endblock %}
 
 {% block body %}
-<a href="{{ path('app_game') }}">Retour au catalogue</a>
 
-<h1>{{ game.gameName }}</h1>
-
-<ul>
-    <li>Catégorie : {{ game.category.categoryName }}</li>
-    <li>Joueurs : {{ game.minPlayers }} à {{ game.maxPlayers }}</li>
-    <li>Durée moyenne : {{ game.averageDuration }} minutes</li>
-    <li>Âge minimum : {{ game.minAge }} ans</li>
-    <li>Ajouté le : {{ game.addAt|date('d/m/Y') }}</li>
-</ul>
-
-<p>{{ game.gameDescription|nl2br }}</p>
-
-<button>
-    <a href="{{ path('app_game') }}">Retour à la page jeux</a>
-</button>
+<div class="block">
+    <div class="card-general">
+        <h1>{{ game.gameName }}</h1>
+        <ul>
+            <li><p>Catégorie : {{ game.category.categoryName }}</p></li>
+            <li><p>Joueurs : {{ game.minPlayers }} à {{ game.maxPlayers }}</p></li>
+            <li><p>Durée moyenne : {{ game.averageDuration }} minutes</p></li>
+            <li><p>Âge minimum : {{ game.minAge }} ans</p></li>
+            <li><p>Ajouté le : {{ game.addAt|date('d/m/Y') }}</p></li>
+        </ul>
+        <p>{{ game.gameDescription|nl2br }}</p>
+        <a href="{{ path('app_game') }}" class="button">Retour à la page d'accueil</a>
+    </div>
+</div>
 {% endblock %}
